@@ -1,0 +1,16 @@
+{
+  "source": "arXiv API (http://export.arxiv.org/api/query)",
+  "license": "CC0 1.0 (arXiv metadata)",
+  "category": "cs.CL",
+  "period": [
+    "2023-01",
+    "2025-06"
+  ],
+  "limit": 60000,
+  "collected_at_utc": "2026-11-16T11:22:28+00:00",
+  "records_written": 46844,
+  "api_calls": 27,
+  "cache_hits": 82,
+  "file": "arxiv_cs.CL_2023-01_2025-06.jsonl",
+  "sha256": "3c5cc207b6976625e5c75a35f4ad534c5576208188c3de4391629e2216062640"
+}
