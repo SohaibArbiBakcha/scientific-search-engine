@@ -1,6 +1,6 @@
 # Architecture du moteur de recherche arXiv
 
-Le corpus couvre la catégorie arXiv `cs.CL` de janvier 2023 à juin 2025. Le manifeste du projet déclare 46 844 notices. La collecte utilise les métadonnées de l’API officielle, avec pagination, cache XML local et au moins trois secondes entre deux appels. Le corpus JSONL est figé avec son empreinte SHA-256. La démonstration utilise ce corpus local.
+Le corpus couvre la catégorie arXiv `cs.CL` de janvier 2023 à juin 2025. Le manifeste du projet déclare 46 844 notices. La collecte utilise les métadonnées de l’API officielle, avec pagination, cache XML local et au moins trois secondes entre deux appels. Le manifeste actuel décrit un corpus JSONL figé avec son empreinte SHA-256. Un fichier CSV a été annoncé par l’équipe et reste à inspecter pour confirmer son rôle et sa compatibilité. La démonstration utilise les données locales figées.
 
 ## Calcul hors ligne et service des requêtes
 
@@ -8,7 +8,9 @@ Le corpus couvre la catégorie arXiv `cs.CL` de janvier 2023 à juin 2025. Le ma
 flowchart LR
     A["API arXiv"] --> B["Collecteur et cache XML"]
     B --> C["JSONL figé et manifeste SHA-256"]
-    C --> D["HDFS"]
+    C -.-> L["Export CSV éventuel : rôle à confirmer"]
+    L -.-> D["HDFS"]
+    C --> D
     D --> E["PySpark : nettoyage et dédoublonnage"]
     E --> F["Parquet dans HDFS, partitionné par année"]
     E --> G["Spark MLlib : vocabulaire, IDF et vecteurs TF-IDF"]
@@ -22,6 +24,28 @@ flowchart LR
 - **Mode texte.** MongoDB classe les notices par score textuel sur le titre et le résumé. L’API applique les filtres demandés avant de sélectionner les cinq premiers résultats.
 - **Mode TF-IDF.** Spark calcule les vecteurs des notices hors ligne. À la requête, l’API utilise la tokenisation compatible avec le modèle, les poids IDF exportés et les postings stockés dans MongoDB pour classer les notices admissibles. Spark et arXiv ne sont pas sollicités pendant la démonstration.
 - **Affichage.** Chaque résultat fournit le titre, un extrait du résumé, la date de publication et le lien de provenance arXiv. Le détail s’ouvre localement par identifiant. Le lien externe est conservé pour consultation avec une connexion.
+
+## Formats de données et provenance
+
+Le pipeline actuel lit le fichier JSONL depuis HDFS avec `spark.read.json`. Le CSV peut avoir deux usages, à confirmer après inspection du fichier.
+
+| Usage du CSV | Conséquence sur la chaîne |
+|---|---|
+| Export du corpus pour comparer CSV et Parquet | Conserver le JSONL comme entrée de collecte. Comparer les deux formats sur les mêmes notices, les mêmes colonnes et la même opération Spark. |
+| Remplacement de l’entrée JSONL | Adapter la lecture ETL après validation des colonnes et du schéma par A. Documenter le lien avec la collecte officielle arXiv et établir un manifeste propre au fichier CSV. |
+
+L’empreinte SHA-256 du JSONL concerne ce fichier précis. Un CSV dérivé reçoit sa propre empreinte et conserve la référence au manifeste source, les règles d’export et les comptages avant et après conversion.
+
+Avant ingestion d’un CSV, vérifier son encodage, son séparateur, les guillemets et les résumés sur plusieurs lignes. Contrôler les identifiants arXiv, les dates, les titres, les résumés, les catégories, les auteurs et les liens de provenance. Définir explicitement la représentation des listes d’auteurs et de catégories et le traitement des valeurs manquantes.
+
+Les champs utilisés actuellement par l’ETL incluent `arxiv_id`, `published`, `title` et `abstract`. Le chargement MongoDB doit établir la correspondance avec le schéma de service, notamment `published_date`, `published_year` et `_id`.
+
+## Intégration à vérifier
+
+- Le tokenizer partagé et le pipeline Spark doivent générer les mêmes tokens pour un texte donné. Le script TF-IDF inspecté utilise encore les composants MLlib `Tokenizer` et `StopWordsRemover`.
+- Le calcul Spark produit des vecteurs TF-IDF, mais la sélection finale sauvegardée conserve les mots-clés et omet les vecteurs. Le service de classement requiert l’export du vocabulaire, des IDF et des poids des notices ou des postings, avec la définition de la normalisation et du score.
+- Les filtres catégorie et période doivent être appliqués dans les deux modes avant la sélection des cinq résultats. Le plan API décrit un paramètre `year` unique. Une plage d’années reste à convenir pour les exemples ci-dessous.
+- Les requêtes d’évaluation sont préparées dans `src/eval/queries.json`, avec 12 requêtes de développement et 8 de test. Les jugements et mesures de pertinence seront produits après chargement et validation des deux moteurs.
 
 ## Trois requêtes cibles
 
