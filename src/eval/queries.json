@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "task": "S1-08",
+  "created_on": "2026-11-19",
+  "status": "prepared_before_ranking_evaluation",
+  "corpus": {
+    "category": "cs.CL",
+    "period_start": "2023-01",
+    "period_end": "2025-06",
+    "manifest_records": 46844
+  },
+  "protocol": {
+    "modes": [
+      "text",
+      "tfidf"
+    ],
+    "k": 5,
+    "query_language": "en",
+    "type_distribution": "Five per type; three dev and two test per type.",
+    "filters": "Use the same category and year filters in both modes. Null year means all years in the frozen corpus.",
+    "tuning": "Tune on dev only. Run the eight test queries for final evaluation after settings are fixed.",
+    "judging": "Pool and deduplicate top-five results from both modes by arxiv_id, randomize presentation, hide source engine and rank, and collect independent binary labels from three judges.",
+    "label_aggregation": "Use majority vote from the three binary judgments; preserve individual labels.",
+    "precision_at_5": "Number of relevant results in the first five ranks divided by five. Missing ranks contribute zero.",
+    "off_topic": "Apply the stated relevance criterion to every returned notice. Report these queries separately from in-domain queries, including returned-result counts. A zero score for a query with no relevant corpus documents is not evidence that returning nothing is a failure.",
+    "freeze": "Commit queries.json before tuning. Preserve the test split and query text during tuning."
+  },
+  "queries": [
+    {
+      "id": "q01",
+      "split": "dev",
+      "type": "precise",
+      "q": "LoRA parameter efficient fine tuning",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles evaluating low-rank adaptation for parameter-efficient fine-tuning of language models."
+    },
+    {
+      "id": "q02",
+      "split": "dev",
+      "type": "precise",
+      "q": "RLHF reward model human preferences",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles training or evaluating language-model reward models or policies using human preference feedback."
+    },
+    {
+      "id": "q03",
+      "split": "dev",
+      "type": "precise",
+      "q": "retrieval augmented generation factuality",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles evaluating retrieval-augmented language generation with factual accuracy as a substantive objective."
+    },
+    {
+      "id": "q04",
+      "split": "test",
+      "type": "precise",
+      "q": "direct preference optimization language models",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles developing, analyzing, or evaluating direct preference optimization for language-model alignment."
+    },
+    {
+      "id": "q05",
+      "split": "test",
+      "type": "precise",
+      "q": "named entity recognition nested entities",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles developing or evaluating recognition of nested named entities in text."
+    },
+    {
+      "id": "q06",
+      "split": "dev",
+      "type": "reformulation",
+      "q": "adapt large language models by training small low rank matrices",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles evaluating adaptation of language models through trainable low-rank matrices, including LoRA."
+    },
+    {
+      "id": "q07",
+      "split": "dev",
+      "type": "reformulation",
+      "q": "make long documents cheaper to process with attention",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles reducing the computational or memory cost of attention when processing long text sequences."
+    },
+    {
+      "id": "q08",
+      "split": "dev",
+      "type": "reformulation",
+      "q": "stop language models from making up facts in answers",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles detecting or reducing factual hallucination in language-model answers."
+    },
+    {
+      "id": "q09",
+      "split": "test",
+      "type": "reformulation",
+      "q": "teach a model to follow people preferences without a separate reward model",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles aligning language models directly from preference data without training a separate reward model."
+    },
+    {
+      "id": "q10",
+      "split": "test",
+      "type": "reformulation",
+      "q": "find names of people and organizations inside other named phrases",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles identifying nested named entities, including people and organizations."
+    },
+    {
+      "id": "q11",
+      "split": "dev",
+      "type": "broad",
+      "q": "low resource machine translation",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles developing or evaluating machine translation for languages or language pairs with limited training data."
+    },
+    {
+      "id": "q12",
+      "split": "dev",
+      "type": "broad",
+      "q": "multilingual language model evaluation",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles evaluating language models across multiple languages with language-specific or cross-language results."
+    },
+    {
+      "id": "q13",
+      "split": "dev",
+      "type": "broad",
+      "q": "automatic text summarization",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles developing or evaluating automatic generation of summaries of text documents."
+    },
+    {
+      "id": "q14",
+      "split": "test",
+      "type": "broad",
+      "q": "question answering",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles developing or evaluating systems that answer questions from text or structured knowledge."
+    },
+    {
+      "id": "q15",
+      "split": "test",
+      "type": "broad",
+      "q": "sentiment analysis",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles developing or evaluating automatic identification of sentiment expressed in text."
+    },
+    {
+      "id": "q16",
+      "split": "dev",
+      "type": "off_topic",
+      "q": "binary black hole merger gravitational wave observation",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles reporting physical observations or astrophysical analysis of gravitational waves from binary black-hole mergers. NLP treatment of astronomy text alone is insufficient."
+    },
+    {
+      "id": "q17",
+      "split": "dev",
+      "type": "off_topic",
+      "q": "skin lesion melanoma dermoscopy diagnosis",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles evaluating clinical melanoma diagnosis from dermoscopic skin images. General medical NLP alone is insufficient."
+    },
+    {
+      "id": "q18",
+      "split": "dev",
+      "type": "off_topic",
+      "q": "lithium ion battery cathode electrochemical cycling",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles experimentally evaluating cathode materials and cycling performance of lithium-ion batteries. Text mining of battery literature alone is insufficient."
+    },
+    {
+      "id": "q19",
+      "split": "test",
+      "type": "off_topic",
+      "q": "protein crystal structure x ray diffraction",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles determining protein crystal structures using X-ray diffraction. NLP processing of protein literature alone is insufficient."
+    },
+    {
+      "id": "q20",
+      "split": "test",
+      "type": "off_topic",
+      "q": "crop irrigation soil moisture field experiment",
+      "filters": {
+        "category": "cs.CL",
+        "year": null
+      },
+      "relevance_criterion": "Articles reporting agricultural field experiments relating irrigation to measured soil moisture. Agricultural text classification alone is insufficient."
+    }
+  ]
+}
