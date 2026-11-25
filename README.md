@@ -151,11 +151,12 @@ et Python pur produisent exactement les mêmes tokens (2000/2000 notices identiq
 | Besoin | Commande | Résultat |
 |---|---|---|
 | Idempotence (S2-03) | `spark-submit .../src/spark/test_idempotence.py` | brut = Parquet = 46 844 |
-| Parquet vs JSON (S2-05) | `spark-submit .../src/spark/benchmark_csv_vs_parquet.py` | gain mesuré par l'équipe : Parquet ~2,2x plus rapide |
+| Parquet vs JSON (S2-05) | `spark-submit .../src/spark/benchmark_csv_vs_parquet.py` | mesuré le 25/11 : 2,19 s (JSON) contre 1,09 s (Parquet) |
 | `explain()` + médiane de 3 (S2-05) | `spark-submit .../src/spark/mesures_spark.py` | plan avec `PartitionFilters` |
 | Mesures Mongo (S2-04) | `python src/nosql/measures_mongo.py` | `docs/measures_mongo.md` : avec/sans index, répartition des shards, taille des index |
 | Panne d'un shard (S2-08) | `python src/eval/chaos_test.py` | `docs/chaos_log.txt` |
-| Precision@5, latence p95 (S2-06/07) | à venir (Ingénieur C) | 20 requêtes : `src/eval/queries.json` (12 dev / 8 test) |
+| Latence p95 (S2-07) | `python src/eval/benchmark_latency.py` | `docs/latency.md` : p95 207 ms (`text`), 122 ms (`tfidf`) |
+| Precision@5 (S2-06) | `python -m src.eval.benchmark_precision` | en attente des 3 notations (`eval/`) |
 
 (`spark-submit ...` signifie : `docker exec -u root spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/app/src/spark/<script>.py`.)
 
@@ -190,29 +191,33 @@ docker exec -u root spark-master /opt/spark/bin/spark-submit --master spark://sp
 
 ---
 
-## 9. État d'avancement
+## 9. État d'avancement (25/11/2026)
 
-| Sprint 1 | Statut |
+| Tâches | Statut |
 |---|---|
-| S1-01 cadrage, S1-05 collecteur, S1-06 gel du corpus | Fait |
-| S1-02 cluster Docker, S1-03 dépôt Git | Fait (validé par B ; A et C à confirmer) |
-| S1-07 tokenizer partagé | Fait (tests + parité Spark) |
-| S1-09 ETL, S1-10 TF-IDF, S1-12 Parquet | Fait (A) |
-| S1-11 sharding + loader, S1-14 postings | Fait (loader : A ; postings + tfidf API : B) |
-| S1-13 API FastAPI | Fait, mode `tfidf` branché sur les postings |
-| S1-04 diagramme, S1-08 requêtes | Fait (C) |
-| S1-15 interface web | À faire (C) : `ui/` est vide |
+| S1-01, S1-03 à S1-14, S2-01 | Fait |
+| S1-02 cluster Docker | Validé sur le poste de B ; A et C à confirmer |
+| S1-15 interface web | Écrite (`ui/index.html`) ; contrôle visuel à faire |
+| S2-03 idempotence, S2-07 latence, S2-08 panne | Fait : `docs/spark_measures.txt`, `docs/latency.md`, `docs/chaos_log.txt` |
+| S2-04 mesures NoSQL, S2-05 mesures Spark | Chiffres relevés ; captures d'écran (dont DAG Spark UI) à faire |
+| S2-02 jugements, S2-06 Precision@5 | Outils prêts ; **les 3 juges doivent noter** `eval/judgments_*.csv` |
+| S2-10 rapport | Brouillon rédigé, parties à compléter |
+| S2-12 vidéo | Scénario prêt (`docs/VIDEO_SCRIPT.md`) ; à enregistrer |
+| S1-16, S2-09, S2-11, S2-13 | À faire |
 
-| Sprint 2 | Statut |
-|---|---|
-| S2-01 pipeline complet, S2-03 idempotence, S2-05 mesures Spark | Fait (A) |
-| S2-04 mesures NoSQL, S2-08 démo de panne | Fait et exécuté (B) : voir `docs/measures_mongo.md`, `docs/chaos_log.txt` |
-| S2-02 jugements à l'aveugle, S2-06 Precision@5, S2-07 latence p95 | À faire (C + tous) |
-| S2-09 réinstallation propre, S2-10 rapport, S2-11 slides, S2-12 vidéo, S2-13 répétitions | À faire |
+### Évaluation et mesures
+
+```powershell
+uvicorn src.api.main:app --port 8000          # interface web : http://127.0.0.1:8000
+python src/eval/benchmark_latency.py          # S2-07 (API lancée) -> docs/latency.md
+python -m src.eval.pool_judgments             # S2-02 : crée les fichiers de notation (déjà fait)
+python -m src.eval.benchmark_precision        # S2-06 : après les 3 notations -> docs/precision.md
+powershell -ExecutionPolicy Bypass -File scripts/measure_spark.ps1   # S2-03 et S2-05
+```
 
 ### Points ouverts
-- `tfidf_indexer.py` (mots-clés) utilise encore le `Tokenizer` MLlib, pas le tokenizer partagé : sans conséquence
-  pour la recherche (qui s'appuie sur `export_postings.py`), mais à aligner pour le rapport.
+- `tfidf_indexer.py` (mots-clés) utilise encore le `Tokenizer` MLlib, pas le tokenizer partagé : sans effet sur
+  la recherche (qui s'appuie sur `export_postings.py`), à mentionner dans le rapport.
 - Le fichier CSV mentionné dans `docs/architecture.md` n'est pas dans le dépôt : l'entrée reste le JSONL.
 - Aucun réplica sur les shards : voulu pour la démo de panne, à expliquer au jury.
 

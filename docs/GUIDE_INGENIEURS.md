@@ -5,6 +5,29 @@ Le README explique le projet ; ce fichier explique **qui fait quoi maintenant**.
 
 ---
 
+## Mise à jour du 25/11 (à lire en premier)
+
+Les tableaux plus bas datent du 24/11. Depuis :
+
+| Fait le 25/11 | Preuve |
+|---|---|
+| Interface web `ui/index.html` (servie sur http://127.0.0.1:8000) | répond en HTTP 200 ; **contrôle visuel à faire (C)** |
+| Latence S2-07 (200 requêtes par mode) | `text` p95 207 ms, `tfidf` p95 122 ms (`docs/latency.md`) |
+| Idempotence S2-03 | 46 844 notices et 74 439 termes avant et après (`docs/spark_measures.txt`) |
+| Mesures Spark S2-05 | JSON 2,19 s / Parquet 1,09 s ; médiane de 3 : 0,375 s |
+| Pool de jugements S2-02 | `eval/judgments_A.csv`, `_B`, `_C` : 180 notices chacun |
+
+**Reste à faire**
+
+1. **Les 3 (urgent)** : remplir la colonne `pertinent` (1 ou 0) de votre fichier `eval/judgments_<lettre>.csv`,
+   seul et sans ouvrir `eval/pool_key.json`. Puis `python -m src.eval.benchmark_precision`.
+2. **A** : capture du DAG Spark UI, installation sur un dossier vierge (S2-09).
+3. **B** : captures NoSQL, vidéo (`docs/VIDEO_SCRIPT.md`).
+4. **C** : vérifier l'interface dans le navigateur, diapositives (S2-11).
+5. **Tous** : compléter le rapport, deux répétitions.
+
+---
+
 ## 0. À faire par TOUS, tout de suite (10 minutes)
 
 ```powershell

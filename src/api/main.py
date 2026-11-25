@@ -8,9 +8,11 @@ WHY    : FastAPI gives typed query validation and automatic docs at /docs; the h
 import os
 import re
 from contextlib import asynccontextmanager
+from pathlib import Path
 from time import perf_counter
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 from typing import Literal
@@ -174,3 +176,9 @@ def notice(arxiv_id: str):
     if doc is None:
         raise HTTPException(404, "Notice not found.")
     return public_notice(doc)
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    """Serve the offline web UI (ui/index.html, task S1-15) from the same origin as the API."""
+    return FileResponse(Path(__file__).resolve().parents[2] / "ui" / "index.html")

@@ -1,0 +1,70 @@
+﻿== Idempotence MongoDB ==
+Avant la nouvelle exécution : notices=46844 ; postings=74439
+Après la nouvelle exécution : notices=46844 ; postings=74439
+Code de sortie du pipeline : 0
+== test_idempotence.py ==
+============================================================
+TEST D'IDEMPOTENCE ET CONSERVATION DES TOTAUX
+============================================================
+Total notices brutes : 46844
+Total notices Parquet: 46844
+
+>>> [RÉSULTAT] VALIDÉ : Totaux conservés (46 844 notices).
+>>> L'écriture Parquet en mode 'overwrite' garantit l'idempotence.
+============================================================
+code de sortie test_idempotence.py : 0
+== benchmark_csv_vs_parquet.py ==
+============================================================
+BENCHMARK : filtrer les articles de 2024
+============================================================
+
+>>> TEST 1 : Lecture JSON brut (scan complet du fichier 78 Mo)
+  [JSON] Résultat : 20689 articles | Durée : 2.19s
+
+>>> TEST 2 : Lecture Parquet partitionné (Partition Pruning actif)
+  [Parquet] Résultat : 20689 articles | Durée : 1.09s
+
+============================================================
+RÉSUMÉ POUR LE RAPPORT :
+  JSON brut    : 2.19s  (scan de 78 Mo en entier)
+  Parquet 2024 : 1.09s  (lit UNIQUEMENT le dossier published_year=2024/)
+  → Parquet est 2.0x plus rapide que JSON brut
+============================================================
+code de sortie benchmark_csv_vs_parquet.py : 0
+== mesures_spark.py ==
+============================================================
+1. PLAN D'EXÉCUTION DU FILTRAGE PAR ANNÉE (EXPLAIN)
+============================================================
+== Parsed Logical Plan ==
+'Project ['arxiv_id, 'title]
++- Filter (published_year#16 = 2024)
+   +- Relation [abs_url#0,abstract#1,arxiv_id#2,authors#3,categories#4,comment#5,doi#6,journal_ref#7,primary_category#8,published#9,title#10,updated#11,version#12L,published_ts#13,title_clean#14,abstract_clean#15,published_year#16] parquet
+
+== Analyzed Logical Plan ==
+arxiv_id: string, title: string
+Project [arxiv_id#2, title#10]
++- Filter (published_year#16 = 2024)
+   +- Relation [abs_url#0,abstract#1,arxiv_id#2,authors#3,categories#4,comment#5,doi#6,journal_ref#7,primary_category#8,published#9,title#10,updated#11,version#12L,published_ts#13,title_clean#14,abstract_clean#15,published_year#16] parquet
+
+== Optimized Logical Plan ==
+Project [arxiv_id#2, title#10]
++- Filter (isnotnull(published_year#16) AND (published_year#16 = 2024))
+   +- Relation [abs_url#0,abstract#1,arxiv_id#2,authors#3,categories#4,comment#5,doi#6,journal_ref#7,primary_category#8,published#9,title#10,updated#11,version#12L,published_ts#13,title_clean#14,abstract_clean#15,published_year#16] parquet
+
+== Physical Plan ==
+*(1) Project [arxiv_id#2, title#10]
++- *(1) ColumnarToRow
+   +- FileScan parquet [arxiv_id#2,title#10,published_year#16] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[hdfs://namenode:8020/projet/processed/arxiv_parquet], PartitionFilters: [isnotnull(published_year#16), (published_year#16 = 2024)], PushedFilters: [], ReadSchema: struct<arxiv_id:string,title:string>
+
+
+============================================================
+2. MESURE DE LATENCE : MÉDIANE DE 3 ESSAIS (FILTRE 2024)
+============================================================
+  Essai 1 (cache froid (1er essai)) : 3.893s (count=20689)
+  Essai 2 (cache chaud) : 0.375s (count=20689)
+  Essai 3 (cache chaud) : 0.351s (count=20689)
+
+>>> Médiane des 3 essais : 0.375s
+Phrase pour le rapport : 'Sur 46 844 notices, le filtrage par année prend une médiane de 0.375s sur Parquet partitionné (3 essais, Spark 2 workers).'
+============================================================
+code de sortie mesures_spark.py : 0
