@@ -17,4 +17,4 @@ Start-Sleep 10
 docker compose restart mongos   # mongos s'arrête si le config server n'était pas prêt
 Start-Sleep 10
 Get-Content src/nosql/init_sharding.js -Raw | docker exec -i mongos mongosh --quiet
-Write-Host "`n== HDFS UI : http://localhost:9870 | Spark UI : http://localhost:8080 | Mongo : localhost:27017 =="
+Write-Host "`n== HDFS UI : http://localhost:9870 | Spark UI : http://localhost:8080 | Mongo : localhost:27117 =="

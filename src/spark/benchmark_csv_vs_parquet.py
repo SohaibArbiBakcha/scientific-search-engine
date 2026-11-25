@@ -1,13 +1,18 @@
 """
 Benchmark comparatif : Lecture JSON brut vs Parquet partitionné.
 Rôle : Ingénieur A (Data Science & BI) - Tâche S2-05 (mesure Spark).
+
+QUOI    : compte les articles de 2024 une fois dans le JSON brut, une fois dans le Parquet.
+POUR QUOI : chiffre l'intérêt du format colonnaire partitionné (exigé dans le rapport).
+POURQUOI  : le partition pruning évite de lire les autres années. Un seul essai ici ;
+            mesures_spark.py prend la médiane de 3 essais (plus fiable).
 """
 
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col
 import time
 
-def measure(label, func):
+def measure(label, func):  # helper: time one Spark action
     """Chronomètre une opération Spark et retourne le temps en secondes."""
     start = time.time()
     result = func()
@@ -23,6 +28,7 @@ def main():
 
     spark.sparkContext.setLogLevel("WARN")
 
+    # Same question on both formats: "how many articles in 2024?"
     json_path    = "hdfs://namenode:8020/projet/raw/arxiv_cs.CL_2023-01_2025-06.jsonl"
     parquet_path = "hdfs://namenode:8020/projet/processed/arxiv_parquet"
     annee_cible  = 2024
@@ -31,7 +37,7 @@ def main():
     print(f"BENCHMARK : filtrer les articles de {annee_cible}")
     print("=" * 60)
 
-    # -- JSON brut --
+    # -- JSON brut : pas de partition, Spark doit lire TOUT le fichier puis filtrer --
     print("\n>>> TEST 1 : Lecture JSON brut (scan complet du fichier 78 Mo)")
     df_json = spark.read.json(json_path)
     t_json = measure(
@@ -41,7 +47,7 @@ def main():
         ).count()
     )
 
-    # -- Parquet partitionné --
+    # -- Parquet partitionné : le filtre sur published_year ne lit que le dossier de 2024 --
     print("\n>>> TEST 2 : Lecture Parquet partitionné (Partition Pruning actif)")
     df_parquet = spark.read.parquet(parquet_path)
     t_parquet = measure(

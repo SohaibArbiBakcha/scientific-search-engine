@@ -1,8 +1,12 @@
 # Sujet 08 - cluster local : HDFS (1 NN + 2 DN) + Spark (1 master + 2 workers) + MongoDB shardé (config + 2 shards + mongos)
 name: arxiv-search
 
+# Les chemins de stockage HDFS sont fixés explicitement (config/hadoop.env) et montés sur des
+# volumes nommés : sans cela le namenode se reformate à chaque redémarrage (nouveau clusterID)
+# et les datanodes refusent de rejoindre le cluster. user: root évite les problèmes de droits.
 x-hadoop: &hadoop
   image: apache/hadoop:3.5.0
+  user: root
   env_file: [./config/hadoop.env]
 
 services:
@@ -11,21 +15,21 @@ services:
     <<: *hadoop
     container_name: namenode
     hostname: namenode
-    command: ["/bin/bash", "-c", "[ -d /tmp/hadoop-root/dfs/name/current ] || hdfs namenode -format -force; hdfs namenode"]
+    command: ["/bin/bash", "-c", "[ -d /hadoop/dfs/name/current ] || hdfs namenode -format -force; hdfs namenode"]
     ports: ["9870:9870"]
-    volumes: [nn-data:/tmp/hadoop-root/dfs/name]
+    volumes: [nn-data:/hadoop/dfs/name]
   datanode1:
     <<: *hadoop
     container_name: datanode1
     command: ["hdfs", "datanode"]
     depends_on: [namenode]
-    volumes: [dn1-data:/tmp/hadoop-root/dfs/data]
+    volumes: [dn1-data:/hadoop/dfs/data]
   datanode2:
     <<: *hadoop
     container_name: datanode2
     command: ["hdfs", "datanode"]
     depends_on: [namenode]
-    volumes: [dn2-data:/tmp/hadoop-root/dfs/data]
+    volumes: [dn2-data:/hadoop/dfs/data]
 
   # ---------- Spark (standalone) ----------
   spark-master:
@@ -68,7 +72,8 @@ services:
     image: mongo:7
     container_name: mongos
     command: ["mongos", "--configdb", "cfgrs/mongo-config:27019", "--bind_ip_all", "--port", "27017"]
-    ports: ["27017:27017"]
+    # Port hôte 27117 (et non 27017) : évite le conflit avec un MongoDB installé sur le PC.
+    ports: ["27117:27017"]
     depends_on: [mongo-config, mongo-shard01, mongo-shard02]
 
 volumes: {nn-data: {}, dn1-data: {}, dn2-data: {}, cfg-data: {}, sh1-data: {}, sh2-data: {}}

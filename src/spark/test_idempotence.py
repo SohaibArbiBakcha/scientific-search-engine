@@ -1,6 +1,11 @@
 """
 Test formel d'idempotence (Tâche S2-03).
 Vérifie qu'une seconde exécution de l'ETL produit strictement le même nombre d'articles.
+
+QUOI    : compare le nombre de notices brutes (JSONL) et Parquet, attendu 46 844.
+POUR QUOI : prouver que le pipeline est rejouable sans corrompre ni dupliquer les données.
+POURQUOI  : exigé par le sujet (idempotence) ; le code de sortie permet de l'automatiser.
+Pour un test complet : relancer etl_parquet.py puis ce script, deux fois de suite.
 """
 
 from pyspark.sql import SparkSession
@@ -21,6 +26,8 @@ def main():
     print("TEST D'IDEMPOTENCE ET CONSERVATION DES TOTAUX")
     print("=" * 60)
 
+    # Principe : brut = Parquet = 46 844. Combiné au mode overwrite de l'ETL, relancer le
+    # pipeline donne toujours le même total (pas de doublons ajoutés).
     # 1. Compter les entrées brutes
     raw_count = spark.read.json(raw_path).count()
 
@@ -36,11 +43,11 @@ def main():
         print(">>> L'écriture Parquet en mode 'overwrite' garantit l'idempotence.")
         print("=" * 60)
         spark.stop()
-        sys.exit(0)
+        sys.exit(0)  # code 0 = test réussi (utilisable dans un script / CI)
     else:
         print(f"\n>>> [ERREUR] Incohérence des totaux : Brut={raw_count}, Parquet={count_run1}")
         spark.stop()
-        sys.exit(1)
+        sys.exit(1)  # code 1 = échec
 
 if __name__ == "__main__":
     main()

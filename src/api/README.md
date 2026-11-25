@@ -3,7 +3,7 @@ Run from the repository root after installing requirements.txt:
     .\.venv\Scripts\python.exe -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 
 Interactive API documentation is at http://127.0.0.1:8000/docs.
-MONGO_URI defaults to mongodb://localhost:27017 and MONGO_DB to scientific_papers.
+MONGO_URI defaults to mongodb://localhost:27117 (the docker-compose mongos; a local MongoDB on 27017 would shadow it) and MONGO_DB to scientific_papers.
 The API uses the existing notices collection and never creates or changes indexes.
 
 Search examples:

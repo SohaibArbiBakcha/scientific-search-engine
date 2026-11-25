@@ -22,7 +22,7 @@ def main():
 
     spark.sparkContext.setLogLevel("WARN")
 
-    # 1. Lire les données Parquet générées à l'étape précédente
+    # 1. Lire les données Parquet générées par etl_parquet.py (lecture distribuée, pas de collect)
     parquet_path = "hdfs://namenode:8020/projet/processed/arxiv_parquet"
     print(f">>> [2/5] Lecture du Parquet depuis HDFS : {parquet_path}")
     df = spark.read.parquet(parquet_path)
@@ -31,7 +31,10 @@ def main():
     # 2. Construction du Pipeline MLlib
     print(">>> [3/5] Configuration des étapes MLlib (Tokenizer -> StopWords -> TF -> IDF)...")
     
-    # Étape A : Découpage du résumé en tokens (mots)
+    # Étape A : Découpage du résumé en tokens (mots).
+    # NOTE intégration : ce Tokenizer MLlib n'est PAS src/common/tokenizer.py (S1-07).
+    # Pour que l'API (mode tfidf) tokenise comme l'index, il faudra appliquer le tokenizer
+    # partagé ici (UDF) ou aligner les règles : voir README, section "Points ouverts".
     tokenizer = Tokenizer(inputCol="abstract_clean", outputCol="raw_tokens")
     
     # Étape B : Suppression des stopwords anglais
@@ -48,18 +51,20 @@ def main():
     # Étape D : Rareté globale (IDF)
     idf = IDF(inputCol="tf_features", outputCol="tfidf_features")
 
-    # Assemblage du pipeline
+    # Assemblage du pipeline : les 4 étapes s'exécutent à la suite, en distribué
     pipeline = Pipeline(stages=[tokenizer, remover, cv, idf])
 
     print(">>> [4/5] Entraînement du modèle (fit) et calcul distribué (transform)...")
     model = pipeline.fit(df)
     tfidf_df = model.transform(df)
 
-    # Récupérer le vocabulaire appris pour pouvoir extraire les mots lisibles
+    # Récupérer le vocabulaire appris (liste ordonnée des mots) : l'index i d'un vecteur
+    # TF-IDF correspond au mot vocab[i]. Petit objet (10 000 mots) : sans risque côté driver.
     vocab = model.stages[2].vocabulary
     print(f"    Taille effective du vocabulaire indexé : {len(vocab)} mots.")
 
-    # 3. Fonction UDF distribuée pour extraire les Top 10 mots-clés les plus forts par article
+    # 3. UDF distribuée : extrait les 10 mots-clés au score TF-IDF le plus fort par article.
+    #    Ces mots-clés sont stockés dans MongoDB (champ top_keywords).
     def extract_top_keywords(sparse_vector):
         if not sparse_vector:
             return []
@@ -78,7 +83,10 @@ def main():
     print("\n>>> Aperçu des mots-clés TF-IDF extraits :")
     result_df.select("arxiv_id", "title_clean", "top_keywords").show(3, truncate=80)
 
-    # 4. Sauvegarder le résultat final enrichi dans HDFS
+    # 4. Sauvegarder le résultat final enrichi dans HDFS (overwrite = idempotent).
+    #    ATTENTION : les vecteurs TF-IDF eux-mêmes ne sont PAS sauvegardés ici, seulement
+    #    les mots-clés. Le classement tfidf de l'API demande l'export vocabulaire + IDF + postings
+    #    (src/spark/export_postings.py, tâche S1-14).
     output_path = "hdfs://namenode:8020/projet/processed/arxiv_tfidf_parquet"
     print(f">>> [5/5] Sauvegarde du dataset enrichi vers : {output_path}")
     

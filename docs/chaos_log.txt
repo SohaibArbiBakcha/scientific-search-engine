@@ -1,0 +1,49 @@
+[23:09:49] --- 1. AVANT panne (cluster sain) ---
+[23:09:49] $text 'attention mechanism': OK 5 résultats (2 ms)
+[23:09:49] $text 'machine translation': OK 5 résultats (1 ms)
+[23:09:49] $text 'language model': OK 5 résultats (1 ms)
+[23:09:49] $text 'speech recognition': OK 5 résultats (2 ms)
+[23:09:49] $text 'question answering': OK 5 résultats (2 ms)
+[23:09:49] $text 'sentiment analysis': OK 5 résultats (1 ms)
+[23:09:49] $text 'attention mechanism': OK 5 résultats (1 ms)
+[23:09:49] $text 'machine translation': OK 5 résultats (1 ms)
+[23:09:49] $text 'language model': OK 5 résultats (1 ms)
+[23:09:49] $text 'speech recognition': OK 5 résultats (2 ms)
+[23:09:49] $text 'question answering': OK 5 résultats (1 ms)
+[23:09:49] $text 'sentiment analysis': OK 5 résultats (1 ms)
+[23:09:49] Lectures ciblées par clé de sharding : 40/40 réussies
+[23:09:49] >>> docker stop mongo-shard01  (panne brutale du shard 1, pas de réplica)
+[23:10:10] --- 2. PENDANT la panne ---
+[23:10:13] $text 'attention mechanism': ECHEC ExecutionTimeout (3224 ms)
+[23:10:17] $text 'machine translation': ECHEC ExecutionTimeout (4011 ms)
+[23:10:21] $text 'language model': ECHEC ExecutionTimeout (4014 ms)
+[23:10:25] $text 'speech recognition': ECHEC ExecutionTimeout (4016 ms)
+[23:10:29] $text 'question answering': ECHEC ExecutionTimeout (4019 ms)
+[23:10:33] $text 'sentiment analysis': ECHEC ExecutionTimeout (4016 ms)
+[23:10:37] $text 'attention mechanism': ECHEC ExecutionTimeout (4015 ms)
+[23:10:41] $text 'machine translation': ECHEC ExecutionTimeout (4015 ms)
+[23:10:45] $text 'language model': ECHEC ExecutionTimeout (4016 ms)
+[23:10:49] $text 'speech recognition': ECHEC ExecutionTimeout (4016 ms)
+[23:10:53] $text 'question answering': ECHEC ExecutionTimeout (4014 ms)
+[23:10:57] $text 'sentiment analysis': ECHEC ExecutionTimeout (4016 ms)
+[23:11:49] Lectures ciblées par clé de sharding : 23/40 réussies
+[23:11:49] >>> docker start mongo-shard01  (retour du shard)
+[23:12:04] --- 3. APRÈS redémarrage ---
+[23:12:04] $text 'attention mechanism': OK 5 résultats (14 ms)
+[23:12:04] $text 'machine translation': OK 5 résultats (3 ms)
+[23:12:04] $text 'language model': OK 5 résultats (2 ms)
+[23:12:04] $text 'speech recognition': OK 5 résultats (2 ms)
+[23:12:04] $text 'question answering': OK 5 résultats (2 ms)
+[23:12:04] $text 'sentiment analysis': OK 5 résultats (2 ms)
+[23:12:04] $text 'attention mechanism': OK 5 résultats (2 ms)
+[23:12:04] $text 'machine translation': OK 5 résultats (2 ms)
+[23:12:04] $text 'language model': OK 5 résultats (2 ms)
+[23:12:04] $text 'speech recognition': OK 5 résultats (1 ms)
+[23:12:04] $text 'question answering': OK 5 résultats (2 ms)
+[23:12:04] $text 'sentiment analysis': OK 5 résultats (2 ms)
+[23:12:04] Lectures ciblées par clé de sharding : 40/40 réussies
+[23:12:04] === RÉSUMÉ ===
+[23:12:04] avant   : $text 12/12 OK | lectures ciblées 40/40 OK
+[23:12:04] pendant : $text 0/12 OK | lectures ciblées 23/40 OK
+[23:12:04] après   : $text 12/12 OK | lectures ciblées 40/40 OK
+[23:12:04] Conclusion : répartir n'est pas répliquer. Pendant la panne, la recherche $text (qui interroge les 2 shards) échoue et seules les notices du shard vivant restent lisibles. Un replica set par shard serait nécessaire pour la haute disponibilité.
