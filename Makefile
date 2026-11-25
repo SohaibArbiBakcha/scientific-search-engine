@@ -7,3 +7,7 @@ down:
 	docker compose down
 reset:
 	docker compose down -v
+setup:
+	powershell -ExecutionPolicy Bypass -File scripts/setup.ps1
+run:
+	.venv/Scripts/python.exe -m uvicorn src.api.main:app --port 8000

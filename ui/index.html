@@ -116,6 +116,15 @@ $("form").addEventListener("submit", async event => {
     $("status").textContent = "API injoignable : " + error.message;
   }
 });
+
+// Lien partageable : /?q=...&mode=tfidf lance directement la recherche (utile pour la démo).
+const initial = new URLSearchParams(location.search);
+if (initial.get("q")) {
+  ["q", "mode", "year_from", "year_to", "category"].forEach(id => {
+    if (initial.get(id)) $(id).value = initial.get(id);
+  });
+  $("form").requestSubmit();
+}
 </script>
 </body>
 </html>

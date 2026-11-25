@@ -91,6 +91,10 @@ scientific-search-engine/
 
 ## 4. Démarrage pas à pas (Windows + Docker Desktop, ~8 Go de RAM libres)
 
+**En une commande** (après avoir copié le `.jsonl` dans `data/raw/`) :
+`powershell -ExecutionPolicy Bypass -File scripts/setup.ps1`
+Le détail des étapes suit.
+
 ```powershell
 # 1. Données : copier le .jsonl dans data/raw/ puis vérifier l'empreinte
 python scripts/verify_data.py                      # doit afficher OK
@@ -197,13 +201,15 @@ docker exec -u root spark-master /opt/spark/bin/spark-submit --master spark://sp
 |---|---|
 | S1-01, S1-03 à S1-14, S2-01 | Fait |
 | S1-02 cluster Docker | Validé sur le poste de B ; A et C à confirmer |
-| S1-15 interface web | Écrite (`ui/index.html`) ; contrôle visuel à faire |
+| S1-15 interface web | Fait : vérifiée à l'écran (`docs/captures/`) |
 | S2-03 idempotence, S2-07 latence, S2-08 panne | Fait : `docs/spark_measures.txt`, `docs/latency.md`, `docs/chaos_log.txt` |
-| S2-04 mesures NoSQL, S2-05 mesures Spark | Chiffres relevés ; captures d'écran (dont DAG Spark UI) à faire |
+| S2-04 mesures NoSQL, S2-05 mesures Spark | Fait : chiffres et graphe Spark (`docs/captures/spark_sql.png`) |
+| S2-09 installation depuis zéro | Fait : `scripts/setup.ps1`, clone neuf et volumes effacés, 10,9 min |
 | S2-02 jugements, S2-06 Precision@5 | Outils prêts ; **les 3 juges doivent noter** `eval/judgments_*.csv` |
 | S2-10 rapport | Brouillon rédigé, parties à compléter |
 | S2-12 vidéo | Scénario prêt (`docs/VIDEO_SCRIPT.md`) ; à enregistrer |
-| S1-16, S2-09, S2-11, S2-13 | À faire |
+| S2-11 diapositives | Fait : `docs/soutenance_slides.pptx` (à relire ; Precision@5 à compléter) |
+| S1-16, S2-13 | À faire |
 
 ### Évaluation et mesures
 

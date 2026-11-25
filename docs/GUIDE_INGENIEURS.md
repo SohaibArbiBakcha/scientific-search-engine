@@ -28,6 +28,14 @@ Les tableaux plus bas datent du 24/11. Depuis :
 
 ---
 
+## Fin de journée du 25/11
+
+Fait en plus : installation depuis un clone neuf (`scripts/setup.ps1`, 10,9 min), interface vérifiée à l'écran,
+captures dans `docs/captures/`, diapositives dans `docs/soutenance_slides.pptx`.
+Reste : jugements des 3 juges puis Precision@5, vidéo, revue de sprint, répétitions, test sur les postes de A et C.
+
+---
+
 ## 0. À faire par TOUS, tout de suite (10 minutes)
 
 ```powershell
