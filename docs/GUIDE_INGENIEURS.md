@@ -42,7 +42,7 @@ Reste : jugements des 3 juges puis Precision@5, vidéo, revue de sprint, répét
 git pull                                   # récupère le code de B (postings, mesures, panne, correctifs)
 docker compose down -v                     # OBLIGATOIRE : efface les anciens volumes HDFS/Mongo
 powershell -ExecutionPolicy Bypass -File scripts/up.ps1
-powershell -ExecutionPolicy Bypass -File scripts/check.ps1     # 2 datanodes, 2 workers, 2 shards
+powershell -ExecutionPolicy Bypass -File scripts/check.ps1     # 3 datanodes, 2 workers, 2 shards
 powershell -ExecutionPolicy Bypass -File scripts/run_pipeline.ps1   # charge les 46 844 notices
 ```
 

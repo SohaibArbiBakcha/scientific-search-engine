@@ -9,7 +9,7 @@ et http://localhost:8080, un terminal dans le dossier du projet. Couper les noti
 | Temps | À l'écran | À dire |
 |---|---|---|
 | 0:00-0:20 | README, schéma d'architecture | "46 844 articles arXiv. Spark calcule hors ligne, MongoDB shardé sert les requêtes." |
-| 0:20-0:40 | UI HDFS (2 datanodes), UI Spark (2 workers) | "Deux datanodes et deux workers, lancés par un seul script." |
+| 0:20-0:40 | UI HDFS (3 datanodes), UI Spark (2 workers) | "Trois datanodes et deux workers, lancés par un seul script." |
 | 0:40-0:55 | Terminal : `scripts/check.ps1` | "Les deux shards MongoDB sont enregistrés." |
 | 0:55-1:25 | UI web : "LoRA parameter efficient fine tuning", mode texte puis TF-IDF | "Les cinq premiers résultats, avec extrait, date et lien. Deux moteurs, mêmes filtres." |
 | 1:25-1:40 | UI web : filtre année 2024 | "Les filtres sont appliqués avant le classement." |

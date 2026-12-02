@@ -1,0 +1,12 @@
+run=1 job=etl_parquet duree_s=17.86
+run=1 job=tfidf_indexer duree_s=27.59
+run=1 job=export_postings duree_s=43.5
+run=2 job=etl_parquet duree_s=18.85
+run=2 job=tfidf_indexer duree_s=28.28
+run=2 job=export_postings duree_s=41.4
+run=3 job=etl_parquet duree_s=18.81
+run=3 job=tfidf_indexer duree_s=33.93
+run=3 job=export_postings duree_s=43.0
+
+medianes (s) : etl_parquet=18.81, tfidf_indexer=28.28, export_postings=43.0
+mesure le 2 decembre 2026 avec 3 DataNodes, 3 executions par job, duree affichee par le job (hors lancement de spark-submit)

@@ -70,7 +70,8 @@ def write_postings_partition(rows):
 def main():
     t0 = time.time()
     spark = SparkSession.builder.appName("Arxiv_Export_Postings") \
-        .config("spark.hadoop.fs.defaultFS", "hdfs://namenode:8020").getOrCreate()
+        .config("spark.hadoop.fs.defaultFS", "hdfs://namenode:8020") \
+        .config("spark.hadoop.dfs.replication", "2").getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
     # Envoie le tokenizer partagé à tous les workers (même code que l'API).
     spark.sparkContext.addPyFile("/opt/app/src/common/tokenizer.py")

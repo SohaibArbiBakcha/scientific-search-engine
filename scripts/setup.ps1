@@ -25,13 +25,13 @@ Step "2/6 Environnement Python (.venv)" {
 Step "3/6 Vérification du corpus (sha256)" { .\.venv\Scripts\python.exe scripts/verify_data.py }
 Step "4/6 Démarrage du cluster" { powershell -ExecutionPolicy Bypass -File scripts/up.ps1 }
 
-Write-Host "`n=== Attente des 2 datanodes HDFS ==="
+Write-Host "`n=== Attente des 3 datanodes HDFS ==="
 $ready = $false
 foreach ($i in 1..30) {
-    if ((docker exec namenode hdfs dfsadmin -report 2>$null) -match "Live datanodes \(2\)") { $ready = $true; break }
+    if ((docker exec namenode hdfs dfsadmin -report 2>$null) -match "Live datanodes \(3\)") { $ready = $true; break }
     Start-Sleep 5
 }
-if (-not $ready) { Write-Host "ECHEC : HDFS n'a pas 2 datanodes"; exit 1 }
+if (-not $ready) { Write-Host "ECHEC : HDFS n'a pas 3 datanodes"; exit 1 }
 
 Step "5/6 Pipeline complet" { powershell -ExecutionPolicy Bypass -File scripts/run_pipeline.ps1 }
 Step "6/6 Tests" { .\.venv\Scripts\python.exe -m pytest -q tests }

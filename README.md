@@ -19,7 +19,7 @@ et un classement **TF-IDF calculé par Spark** (`tfidf`).
 JSONL (46 844 notices, 79 Mo)
    |  scripts/run_pipeline.ps1
    v
-HDFS  (1 namenode + 2 datanodes, réplication 2)        <- stockage distribué
+HDFS  (1 namenode + 3 datanodes, réplication 2)        <- stockage distribué
    |
    v
 Spark (1 master + 2 workers)                           <- calcul hors-ligne
@@ -63,13 +63,13 @@ Suivi des tâches (Scrum) : `sujet08_suivi_projet_bigdata.xlsx`. Journal pédago
 
 ```
 scientific-search-engine/
-├── docker-compose.yml        # HDFS + Spark + MongoDB shardé (10 conteneurs)
+├── docker-compose.yml        # HDFS + Spark + MongoDB shardé (11 conteneurs)
 ├── config/hadoop.env         # Configuration HDFS (réplication, taille de bloc, chemins)
 ├── Makefile                  # Raccourcis (sous Windows : utiliser les scripts .ps1)
 ├── requirements.txt          # Versions Python figées
 ├── scripts/
 │   ├── up.ps1                # Démarre tout le cluster et initialise replica sets + sharding
-│   ├── check.ps1             # Valide : 2 datanodes, 2 workers, 2 shards
+│   ├── check.ps1             # Valide : 3 datanodes, 2 workers, 2 shards
 │   ├── install_deps.ps1      # Installe pymongo dans les conteneurs Spark
 │   ├── run_pipeline.ps1      # Pipeline complet HDFS -> Spark -> Mongo (46 844 notices)
 │   └── verify_data.py        # Vérifie le sha256 du JSONL
@@ -104,7 +104,7 @@ python -m venv .venv ; .venv\Scripts\activate ; pip install -r requirements.txt
 
 # 3. Cluster (HDFS + Spark + Mongo shardé)
 powershell -ExecutionPolicy Bypass -File scripts/up.ps1
-powershell -ExecutionPolicy Bypass -File scripts/check.ps1     # 2 datanodes, 2 workers, 2 shards
+powershell -ExecutionPolicy Bypass -File scripts/check.ps1     # 3 datanodes, 2 workers, 2 shards
 
 # 4. Pipeline complet : charge les 46 844 notices (HDFS -> Parquet -> Mongo -> postings)
 powershell -ExecutionPolicy Bypass -File scripts/run_pipeline.ps1

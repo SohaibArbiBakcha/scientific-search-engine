@@ -1,0 +1,13 @@
+run=1 job=etl_parquet duree_s=27.32
+run=1 job=tfidf_indexer duree_s=38.33
+run=1 job=export_postings duree_s=58.1
+run=2 job=etl_parquet duree_s=27.47
+run=2 job=tfidf_indexer duree_s=38.75
+run=2 job=export_postings duree_s=59.8
+run=3 job=etl_parquet duree_s=26.95
+run=3 job=tfidf_indexer duree_s=38.83
+run=3 job=export_postings duree_s=58.9
+
+medianes (s) : etl_parquet=27.32, tfidf_indexer=38.75, export_postings=58.9
+mesure le 2 decembre 2026 avec 3 DataNodes et spark.hadoop.dfs.replication=2, 3 executions par job, duree affichee par le job (hors lancement de spark-submit)
+Note : la serie precedente (docs/spark_timings_3datanodes_replication3.txt, fichiers ecrits avec 3 copies) donnait 18,8 / 28,3 / 43,0 s ; l'ecart entre series (meme code, meme machine) montre la variabilite d'une session a l'autre, a ne pas attribuer a la replication sans mesure dediee.
