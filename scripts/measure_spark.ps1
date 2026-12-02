@@ -7,7 +7,7 @@ $ErrorActionPreference = "Continue"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
 function Spark($script) {
-    docker exec -u root spark-master sh -c "/opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/app/src/spark/$script 2>/dev/null"
+    docker exec -u root spark-master sh -c "/opt/spark/bin/spark-submit --master spark://spark-master:7077 --conf spark.hadoop.dfs.replication=2 /opt/app/src/spark/$script 2>/dev/null"
     "code de sortie $script : $LASTEXITCODE"
 }
 

@@ -7,7 +7,7 @@
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
-$submit = "/opt/spark/bin/spark-submit --master spark://spark-master:7077"
+$submit = "/opt/spark/bin/spark-submit --master spark://spark-master:7077 --conf spark.hadoop.dfs.replication=2"
 
 # Arrête le pipeline à la première étape en échec (PowerShell ne le fait pas pour les commandes docker).
 function Run-Spark($script) {

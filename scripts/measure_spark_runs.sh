@@ -6,7 +6,7 @@
 export MSYS_NO_PATHCONV=1
 for run in 1 2 3; do
   for job in spark/etl_parquet spark/tfidf_indexer spark/export_postings; do
-    out=$(docker exec -u root spark-master sh -c "/opt/spark/bin/spark-submit --master spark://spark-master:7077 /opt/app/src/$job.py 2>&1")
+    out=$(docker exec -u root spark-master sh -c "/opt/spark/bin/spark-submit --master spark://spark-master:7077 --conf spark.hadoop.dfs.replication=2 /opt/app/src/$job.py 2>&1")
     sec=$(echo "$out" | grep -aoE "en [0-9.]+ s" | tail -1 | grep -oE "[0-9.]+")
     echo "run=$run job=$(basename $job) duree_s=$sec"
   done

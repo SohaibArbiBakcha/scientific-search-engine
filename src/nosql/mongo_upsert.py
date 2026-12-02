@@ -75,6 +75,7 @@ def main():
     spark = SparkSession.builder \
         .appName("Arxiv_Mongo_Export") \
         .config("spark.hadoop.fs.defaultFS", "hdfs://namenode:8020") \
+        .config("spark.hadoop.dfs.replication", "2") \
         .getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
 

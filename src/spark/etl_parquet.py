@@ -32,6 +32,7 @@ def main():
     spark = SparkSession.builder \
         .appName("Arxiv_ETL_Parquet") \
         .config("spark.hadoop.fs.defaultFS", "hdfs://namenode:8020") \
+        .config("spark.hadoop.dfs.replication", "2") \
         .getOrCreate()
 
     # Réduire le verbiage des logs
