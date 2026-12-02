@@ -1,4 +1,4 @@
-# Sujet 08 - cluster local : HDFS (1 NN + 2 DN) + Spark (1 master + 2 workers) + MongoDB shardé (config + 2 shards + mongos)
+# Sujet 08 - cluster local : HDFS (1 NN + 3 DN) + Spark (1 master + 2 workers) + MongoDB shardé (config + 2 shards + mongos)
 name: arxiv-search
 
 # Les chemins de stockage HDFS sont fixés explicitement (config/hadoop.env) et montés sur des
@@ -30,6 +30,13 @@ services:
     command: ["hdfs", "datanode"]
     depends_on: [namenode]
     volumes: [dn2-data:/hadoop/dfs/data]
+  datanode3:
+    <<: *hadoop
+    container_name: datanode3
+    hostname: datanode3
+    command: ["hdfs", "datanode"]
+    depends_on: [namenode]
+    volumes: [dn3-data:/hadoop/dfs/data]
 
   # ---------- Spark (standalone) ----------
   spark-master:
@@ -76,4 +83,4 @@ services:
     ports: ["27117:27017"]
     depends_on: [mongo-config, mongo-shard01, mongo-shard02]
 
-volumes: {nn-data: {}, dn1-data: {}, dn2-data: {}, cfg-data: {}, sh1-data: {}, sh2-data: {}}
+volumes: {nn-data: {}, dn1-data: {}, dn2-data: {}, dn3-data: {}, cfg-data: {}, sh1-data: {}, sh2-data: {}}

@@ -17,11 +17,11 @@ OUT = Path(__file__).resolve().parents[1] / "docs" / "soutenance_slides.pptx"
 SLIDES = [
     {"title": "Architecture", "lead": "Le calcul lourd se fait hors ligne ; seul le service répond pendant une recherche.",
      "table": [["Brique", "Composition", "Rôle"],
-               ["HDFS", "1 namenode, 2 datanodes, réplication 2", "Stockage distribué"],
+               ["HDFS", "1 namenode, 3 datanodes, réplication 2", "Stockage distribué"],
                ["Spark", "1 master, 2 workers", "Nettoyage, TF-IDF, index"],
                ["MongoDB", "2 shards, config, mongos", "Notices et index"],
                ["API et web", "FastAPI et page HTML", "Recherche hors ligne"]],
-     "notes": "Environ 1 minute. Suivre le trajet de la donnée. Dix conteneurs, un seul script."},
+     "notes": "Environ 1 minute. Suivre le trajet de la donnée. Onze conteneurs, un seul script."},
     {"title": "Données et pipeline Spark", "lead": "Corpus arXiv officiel (CC0), figé et vérifié par SHA-256.",
      "bullets": ["Nettoyage : doublons, formules LaTeX, espaces ; Parquet partitionné par année",
                  "Index inversé TF-IDF : 74 439 termes",
