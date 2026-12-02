@@ -1,38 +1,101 @@
-[19:45:34] ETAT INITIAL : live datanodes = 3
-0. BP-1743554094-172.19.0.4-1795648640349:blk_1073741961_1137 len=16777216 Live_repl=2  [172.19.0.7:9866, 172.19.0.9:9866]
-1. BP-1743554094-172.19.0.4-1795648640349:blk_1073741962_1138 len=16777216 Live_repl=2  [172.19.0.9:9866, 172.19.0.7:9866]
-2. BP-1743554094-172.19.0.4-1795648640349:blk_1073741963_1139 len=16777216 Live_repl=2  [172.19.0.9:9866, 172.19.0.8:9866]
-3. BP-1743554094-172.19.0.4-1795648640349:blk_1073741964_1140 len=16777216 Live_repl=2  [172.19.0.7:9866, 172.19.0.8:9866]
-4. BP-1743554094-172.19.0.4-1795648640349:blk_1073741965_1141 len=14900695 Live_repl=2  [172.19.0.8:9866, 172.19.0.7:9866]
+[21:00:04] ETAT INITIAL : live datanodes = 3 ; victime = datanode1 (172.19.0.7)
+0. BP-1743554094-172.19.0.4-1795648640349:blk_1073742046_1222 len=16777216 Live_repl=2  [172.19.0.7:9866, 172.19.0.9:9866]
+1. BP-1743554094-172.19.0.4-1795648640349:blk_1073742047_1223 len=16777216 Live_repl=2  [172.19.0.9:9866, 172.19.0.7:9866]
+2. BP-1743554094-172.19.0.4-1795648640349:blk_1073742048_1224 len=16777216 Live_repl=2  [172.19.0.8:9866, 172.19.0.9:9866]
+3. BP-1743554094-172.19.0.4-1795648640349:blk_1073742049_1225 len=16777216 Live_repl=2  [172.19.0.8:9866, 172.19.0.7:9866]
+4. BP-1743554094-172.19.0.4-1795648640349:blk_1073742050_1226 len=14900695 Live_repl=2  [172.19.0.9:9866, 172.19.0.8:9866]
 Status: HEALTHY
  Number of data-nodes:	3
+ Over-replicated blocks:	0 (0.0 %)
  Under-replicated blocks:	0 (0.0 %)
+ Average block replication:	2.0
  Missing blocks:		0
  Corrupt blocks:		0
- Missing replicas:		0 (0.0 %)
-[19:45:38] T0 : docker stop datanode1
-[19:45:39] (a) lecture immediate du fichier brut
-[19:46:50] octets lus = 82012398 (attendu 82009559) en 71 s
-[19:46:50] live datanodes juste apres l'arret = 3 (le NameNode n'a pas encore detecte la panne)
-[19:56:09] (b) NameNode : noeud declare mort -> live datanodes = 2 ; delai de detection = 631 s
-[19:56:10] re-replication terminee : fsck /projet/raw/arxiv_cs.CL_2023-01_2025-06.jsonl -> 0 sous-repliques ; delai depuis T0 = 632 s (depuis detection = 1 s)
-0. BP-1743554094-172.19.0.4-1795648640349:blk_1073741961_1137 len=16777216 Live_repl=2  [172.19.0.7:9866, 172.19.0.9:9866]
-1. BP-1743554094-172.19.0.4-1795648640349:blk_1073741962_1138 len=16777216 Live_repl=2  [172.19.0.9:9866, 172.19.0.7:9866]
-2. BP-1743554094-172.19.0.4-1795648640349:blk_1073741963_1139 len=16777216 Live_repl=2  [172.19.0.9:9866, 172.19.0.8:9866]
-3. BP-1743554094-172.19.0.4-1795648640349:blk_1073741964_1140 len=16777216 Live_repl=2  [172.19.0.7:9866, 172.19.0.8:9866]
-4. BP-1743554094-172.19.0.4-1795648640349:blk_1073741965_1141 len=14900695 Live_repl=2  [172.19.0.8:9866, 172.19.0.7:9866]
+   blocs de /projet/raw/arxiv_cs.CL_2023-01_2025-06.jsonl cites sur 172.19.0.7 : 3
+[21:00:09] T0 : docker stop datanode1
+[21:00:10] (a) lecture immediate du fichier brut
+rc=0
+82009559
+6d677b327e4a7f4f2c619cca42ec9fb3  -
+   duree de lecture = 62 s ; MD5 attendu = 6d677b327e4a7f4f2c619cca42ec9fb3
+[21:01:12] live datanodes apres cette lecture = 3 (panne pas encore detectee)
+[21:10:43] (b) NameNode : noeud declare mort -> live datanodes = 2 ; delai de detection = 634 s
+   [21:10:46] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:10:52] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:10:58] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:11:04] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:11:10] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:11:16] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:11:22] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:11:28] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:11:34] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:11:41] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:11:47] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:11:53] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:11:59] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:12:05] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:12:11] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:12:17] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:12:23] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:12:30] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:12:36] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:12:42] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:12:48] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:12:54] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:13:00] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:13:06] blocs citant 172.19.0.7 : 17 ; sous-repliques : 0
+   [21:13:12] blocs citant 172.19.0.7 : 0 ; sous-repliques : 17
+   [21:13:18] blocs citant 172.19.0.7 : 0 ; sous-repliques : 10
+   [21:13:24] blocs citant 172.19.0.7 : 0 ; sous-repliques : 4
+[21:13:30] re-replication terminee : plus aucun bloc ne cite 172.19.0.7, 0 sous-replique ; delai depuis detection = 167 s (depuis T0 = 801 s)
+0. BP-1743554094-172.19.0.4-1795648640349:blk_1073742046_1222 len=16777216 Live_repl=2  [172.19.0.9:9866, 172.19.0.8:9866]
+1. BP-1743554094-172.19.0.4-1795648640349:blk_1073742047_1223 len=16777216 Live_repl=2  [172.19.0.9:9866, 172.19.0.8:9866]
+2. BP-1743554094-172.19.0.4-1795648640349:blk_1073742048_1224 len=16777216 Live_repl=2  [172.19.0.8:9866, 172.19.0.9:9866]
+3. BP-1743554094-172.19.0.4-1795648640349:blk_1073742049_1225 len=16777216 Live_repl=2  [172.19.0.8:9866, 172.19.0.9:9866]
+4. BP-1743554094-172.19.0.4-1795648640349:blk_1073742050_1226 len=14900695 Live_repl=2  [172.19.0.9:9866, 172.19.0.8:9866]
+--- fsck /projet/raw/arxiv_cs.CL_2023-01_2025-06.jsonl
 Status: HEALTHY
  Number of data-nodes:	2
+ Over-replicated blocks:	0 (0.0 %)
  Under-replicated blocks:	0 (0.0 %)
+ Average block replication:	2.0
  Missing blocks:		0
  Corrupt blocks:		0
- Missing replicas:		0 (0.0 %)
---- fsck / pendant la panne (les fichiers Parquet ont replication=3 : cible impossible avec 2 noeuds)
+--- fsck /
 Status: HEALTHY
  Number of data-nodes:	2
+ Over-replicated blocks:	0 (0.0 %)
  Under-replicated blocks:	0 (0.0 %)
+ Average block replication:	2.0
  Missing blocks:		0
  Corrupt blocks:		0
- Missing replicas:		0 (0.0 %)
-[19:56:15] relecture apres re-replication
-82012394
+[21:13:35] relecture apres re-replication (noeud toujours arrete)
+rc=0
+82009559
+6d677b327e4a7f4f2c619cca42ec9fb3  -
+   duree de lecture = 2 s ; MD5 attendu = 6d677b327e4a7f4f2c619cca42ec9fb3
+[21:13:37] (c) docker start datanode1
+[21:13:42] live datanodes = 3 ; delai de retour = 5 s
+[21:14:00] etat final
+0. BP-1743554094-172.19.0.4-1795648640349:blk_1073742046_1222 len=16777216 Live_repl=2  [172.19.0.7:9866, 172.19.0.8:9866]
+1. BP-1743554094-172.19.0.4-1795648640349:blk_1073742047_1223 len=16777216 Live_repl=2  [172.19.0.7:9866, 172.19.0.8:9866]
+2. BP-1743554094-172.19.0.4-1795648640349:blk_1073742048_1224 len=16777216 Live_repl=2  [172.19.0.8:9866, 172.19.0.9:9866]
+3. BP-1743554094-172.19.0.4-1795648640349:blk_1073742049_1225 len=16777216 Live_repl=2  [172.19.0.7:9866, 172.19.0.9:9866]
+4. BP-1743554094-172.19.0.4-1795648640349:blk_1073742050_1226 len=14900695 Live_repl=2  [172.19.0.9:9866, 172.19.0.8:9866]
+--- fsck /projet/raw/arxiv_cs.CL_2023-01_2025-06.jsonl
+Status: HEALTHY
+ Number of data-nodes:	3
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+--- fsck /
+Status: HEALTHY
+ Number of data-nodes:	3
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+[21:14:05] FIN
